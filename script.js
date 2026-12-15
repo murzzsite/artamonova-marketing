@@ -148,3 +148,16 @@ const TG_LINK = 'https://t.me/artamonova_kristina58'; // резерв тольк
     }
   });
 })();
+
+/* кейсы: вкладки */
+(function(){
+  var box=document.getElementById('caseTabs'); if(!box) return;
+  var panels=[].slice.call(document.querySelectorAll('.case[data-label]'));
+  box.setAttribute('role','tablist');
+  function select(i,focus){tabs.forEach(function(t,n){var on=n===i;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;panels[n].hidden=!on;});if(focus)tabs[i].focus();if(window.ScrollTrigger)window.ScrollTrigger.refresh();}
+  var tabs=panels.map(function(p,i){var t=document.createElement('button');t.type='button';t.id='tab-'+p.id;t.textContent=p.dataset.label;t.setAttribute('role','tab');t.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);box.appendChild(t);
+    t.addEventListener('click',function(){select(i);});
+    t.addEventListener('keydown',function(e){var d={ArrowLeft:(i+panels.length-1)%panels.length,ArrowRight:(i+1)%panels.length,Home:0,End:panels.length-1};if(!(e.key in d))return;e.preventDefault();select(d[e.key],true);});
+    return t;});
+  select(0);
+})();
